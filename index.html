@@ -1308,11 +1308,27 @@
   ========================================================= */
   var PRODUCTS = [];
 
+  // Precios de extras: la fuente única es la tabla extras_catalogo (se administra en la pestaña Extras).
+  var EXTRAS_CAT = {};
+  function setExtrasCat(rows){ EXTRAS_CAT = {}; (rows || []).forEach(function(r){ if(r && r.id) EXTRAS_CAT[r.id] = r; }); }
+  function fetchExtrasCat(){
+    return fetch(SUPABASE_URL + "/rest/v1/extras_catalogo?select=id,nombre,precio&order=orden.asc", {
+      headers:{ "apikey":SUPABASE_ANON_KEY, "Authorization":"Bearer " + SUPABASE_ANON_KEY }
+    }).then(function(res){ return res.ok ? res.json() : []; }).catch(function(){ return null; });
+  }
+
   // Normaliza extras: el precio SIEMPRE sale de un número (o del "+$x.xx" del label si falta) y se calcula en centavos.
   function normExtras(arr){
     var seen = {};
     return (Array.isArray(arr) ? arr : []).map(function(x, i){
       if(!x) return null;
+      var cat = EXTRAS_CAT[x.id];
+      if(cat){
+        if(seen[x.id]) return null;
+        seen[x.id] = 1;
+        var cp = Number(cat.precio) || 0;
+        return { id:String(cat.id), label:String(cat.nombre), price:cp, cents:Math.round(cp * 100) };
+      }
       var label = String(x.label || x.nombre || "");
       var price = parseFloat(String(x.price != null ? x.price : (x.precio != null ? x.precio : "")).replace(",", "."));
       if(!(price > 0)){
@@ -1467,6 +1483,7 @@
     try{ cached = JSON.parse(localStorage.getItem(CAT_CACHE_KEY) || "null"); }catch(e){}
     var hasCache = !!(cached && Array.isArray(cached.rows) && cached.rows.length && Date.now() - cached.t < 864e5);
     if(hasCache){
+      setExtrasCat(cached.ex);
       PRODUCTS = cached.rows.map(mapRow);
       statusEl.style.display = "none";
       sectionsEl.style.display = "";
@@ -1477,10 +1494,13 @@
       sectionsEl.style.display = "none";
     }
 
-    fetchProducts().then(function(rows){
-      var changed = !hasCache || JSON.stringify(cached.rows) !== JSON.stringify(rows);
-      try{ localStorage.setItem(CAT_CACHE_KEY, JSON.stringify({ t:Date.now(), rows:rows })); }catch(e){}
+    Promise.all([fetchProducts(), fetchExtrasCat()]).then(function(res){
+      var rows = res[0], ex = res[1];
+      if(ex === null) ex = (hasCache && cached.ex) || [];
+      var changed = !hasCache || JSON.stringify(cached.rows) !== JSON.stringify(rows) || JSON.stringify(cached.ex || []) !== JSON.stringify(ex);
+      try{ localStorage.setItem(CAT_CACHE_KEY, JSON.stringify({ t:Date.now(), rows:rows, ex:ex })); }catch(e){}
       if(!changed) return;
+      setExtrasCat(ex);
       PRODUCTS = rows.map(mapRow);
       statusEl.style.display = "none";
       sectionsEl.style.display = "";
