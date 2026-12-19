@@ -18,7 +18,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=Fredoka:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://nywamgxfjfmoyyaalzvn.supabase.co" crossorigin>
+<link rel="preconnect" href="https://i.ibb.co" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=Fredoka:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=Fredoka:wght@400;500;600;700&amp;display=swap"></noscript>
 
 <style>
   :root{
@@ -70,15 +73,15 @@
     position:absolute; inset:0;
     background:radial-gradient(120% 90% at 24% 12%, var(--rojo-brasa) 0%, var(--rojo-fuego) 42%, var(--vinotinto-deep) 100%);
   }
-  .bg__blob{ position:absolute; width:52vmax; height:52vmax; border-radius:50%; filter:blur(70px); opacity:.5; will-change:transform; }
-  .bg__blob--1{ top:-18%; left:-14%; background:radial-gradient(circle, var(--mostaza), transparent 68%); mix-blend-mode:overlay; animation:driftA 26s ease-in-out infinite; }
-  .bg__blob--2{ bottom:-22%; right:-16%; background:radial-gradient(circle, var(--naranja-brasa), transparent 68%); mix-blend-mode:overlay; animation:driftB 32s ease-in-out infinite; }
-  .bg__blob--3{ bottom:8%; left:12%; width:38vmax; height:38vmax; background:radial-gradient(circle, var(--vinotinto), transparent 70%); opacity:.45; mix-blend-mode:multiply; animation:driftC 38s ease-in-out infinite; }
+  .bg__blob{ position:absolute; width:52vmax; height:52vmax; border-radius:50%; opacity:.3; will-change:transform; }
+  .bg__blob--1{ top:-18%; left:-14%; background:radial-gradient(circle, var(--mostaza), transparent 68%); animation:driftA 26s ease-in-out infinite; }
+  .bg__blob--2{ bottom:-22%; right:-16%; background:radial-gradient(circle, var(--naranja-brasa), transparent 68%); animation:driftB 32s ease-in-out infinite; }
+  .bg__blob--3{ bottom:8%; left:12%; width:38vmax; height:38vmax; background:radial-gradient(circle, var(--vinotinto), transparent 70%); opacity:.45; animation:driftC 38s ease-in-out infinite; }
   @keyframes driftA{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(6vmax,5vmax) scale(1.12); } }
   @keyframes driftB{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(-5vmax,-6vmax) scale(1.15); } }
   @keyframes driftC{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(4vmax,-4vmax) scale(1.08); } }
 
-  .bg__mosaic-wrap{ position:absolute; inset:-15%; opacity:.13; mix-blend-mode:soft-light; animation:mosaicDrift 60s linear infinite; }
+  .bg__mosaic-wrap{ position:absolute; inset:-15%; opacity:.1; animation:mosaicDrift 60s linear infinite; }
   .bg__mosaic{ width:100%; height:100%; display:block; }
   @keyframes mosaicDrift{ from{ transform:translate(0,0); } to{ transform:translate(-260px,-260px); } }
 
@@ -843,6 +846,27 @@
   .promo-win-card__copy:active{ transform:scale(.97); }
   .promo-win-card__copy svg{ width:16px; height:16px; }
   .promo-win-card__hint{ position:relative; z-index:1; font-size:.74rem; color:rgba(36,13,16,.6); margin-top:12px; line-height:1.4; }
+
+  /* ---------- animaciones + fondo flotante (autoajustable) ---------- */
+  .bg__float{ position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+  .bgf{ position:absolute; display:block; opacity:.17; will-change:transform; animation:bgf var(--d,22s) ease-in-out var(--dl,0s) infinite alternate; }
+  .bgf svg{ width:100%; height:100%; overflow:visible; display:block; }
+  @keyframes bgf{ from{ transform:translate3d(0,0,0) rotate(var(--r0,-10deg)); } to{ transform:translate3d(var(--dx,20px),var(--dy,-60px),0) rotate(var(--r1,14deg)); } }
+  @keyframes rise{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+  @keyframes dropIn{ from{ opacity:0; transform:translateY(-100%); } to{ opacity:1; transform:none; } }
+  @keyframes bump{ 40%{ transform:scale(1.4); } }
+  @keyframes waPulse{ 0%,100%{ box-shadow:0 6px 14px rgba(20,4,7,.35),0 0 0 0 rgba(37,211,102,.5); } 50%{ box-shadow:0 6px 14px rgba(20,4,7,.35),0 0 0 10px rgba(37,211,102,0); } }
+  .topbar{ animation:dropIn .5s ease both; }
+  .hero>*{ animation:rise .7s cubic-bezier(.2,.8,.2,1) both; }
+  .hero>*:nth-child(2){ animation-delay:.08s; } .hero>*:nth-child(3){ animation-delay:.16s; }
+  .pcard{ animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards; animation-delay:calc(var(--i,0) * 45ms); transition:transform .2s ease, box-shadow .2s ease; }
+  .pcard__art{ transition:transform .3s ease; }
+  @media (hover:hover){ .pcard:hover{ transform:translateY(-4px) scale(1.015); } .pcard:hover .pcard__art{ transform:rotate(-2deg) scale(1.05); } }
+  .pcard__add:active,.rail__btn:active{ transform:scale(.94); }
+  .rail__btn{ transition:transform .15s ease, background .2s ease; }
+  .support-btn{ animation:waPulse 2.8s ease-in-out infinite; }
+  .cart-btn__count.bump{ animation:bump .4s ease; }
+  html.is-hidden *{ animation-play-state:paused !important; }
 </style>
 </head>
 <body>
@@ -883,6 +907,7 @@
         <rect width="100%" height="100%" fill="url(#foodMosaic)"/>
       </svg>
     </div>
+    <div class="bg__float" id="bgFloat"></div>
     <div class="bg__grain"></div>
     <div class="bg__vignette"></div>
   </div>
@@ -1283,6 +1308,24 @@
   ========================================================= */
   var PRODUCTS = [];
 
+  // Normaliza extras: el precio SIEMPRE sale de un número (o del "+$x.xx" del label si falta) y se calcula en centavos.
+  function normExtras(arr){
+    var seen = {};
+    return (Array.isArray(arr) ? arr : []).map(function(x, i){
+      if(!x) return null;
+      var label = String(x.label || x.nombre || "");
+      var price = parseFloat(String(x.price != null ? x.price : (x.precio != null ? x.precio : "")).replace(",", "."));
+      if(!(price > 0)){
+        var m = label.match(/\+\s*\$?\s*(\d+(?:[.,]\d+)?)/);
+        price = m ? parseFloat(m[1].replace(",", ".")) : (isFinite(price) ? price : 0);
+      }
+      var id = String(x.id || ("ex-" + i));
+      while(seen[id]) id += "-" + i;
+      seen[id] = 1;
+      return { id:id, label:(label.split(" +")[0].trim() || "Extra"), price:price, cents:Math.round(price * 100) };
+    }).filter(Boolean);
+  }
+
   function mapRow(r){
     return {
       id: r.id,
@@ -1290,16 +1333,17 @@
       name: r.nombre,
       desc: r.descripcion || "",
       price: Number(r.precio),
+      cents: Math.round(Number(r.precio) * 100),
       art: r.arte || "hotdog",
       image: r.imagen_url || null,
       badge: r.etiqueta || null,
       removable: Array.isArray(r.removibles) ? r.removibles : [],
-      extras: Array.isArray(r.extras) ? r.extras : []
+      extras: normExtras(r.extras)
     };
   }
 
   function fetchProducts(){
-    var url = SUPABASE_URL + "/rest/v1/productos?select=*&order=categoria.asc,orden.asc&disponible=eq.true";
+    var url = SUPABASE_URL + "/rest/v1/productos?select=id,categoria,nombre,descripcion,precio,arte,imagen_url,etiqueta,removibles,extras,orden&order=categoria.asc,orden.asc&disponible=eq.true";
     return fetch(url, {
       headers:{
         "apikey": SUPABASE_ANON_KEY,
@@ -1309,7 +1353,7 @@
       if(!res.ok) throw new Error("Supabase respondió " + res.status);
       return res.json();
     }).then(function(rows){
-      return rows.map(mapRow);
+      return rows;
     });
   }
 
@@ -1342,7 +1386,7 @@
 
   function buildProductCard(p){
     var card = el("article","pcard");
-    var artHtml = p.image ? '<img src="'+escapeHtml(p.image)+'" alt="'+escapeHtml(p.name)+'" loading="lazy">' : (ART[p.art]||"");
+    var artHtml = p.image ? '<img src="'+escapeHtml(p.image)+'" alt="'+escapeHtml(p.name)+'" loading="lazy" decoding="async">' : (ART[p.art]||"");
     card.innerHTML =
       (p.badge ? '<span class="pcard__badge">'+escapeHtml(p.badge)+'</span>' : '') +
       '<div class="pcard__art">'+artHtml+'</div>' +
@@ -1401,8 +1445,10 @@
     var grid = gridMap[catKey];
     grid.innerHTML = "";
     var start = (page - 1) * PAGE_SIZE;
-    catProducts.slice(start, start + PAGE_SIZE).forEach(function(p){
-      grid.appendChild(buildProductCard(p));
+    catProducts.slice(start, start + PAGE_SIZE).forEach(function(p, i){
+      var c = buildProductCard(p);
+      c.style.setProperty("--i", Math.min(i, 12));
+      grid.appendChild(c);
     });
 
     renderPager(catKey, page, totalPages);
@@ -1412,22 +1458,37 @@
     Object.keys(gridMap).forEach(function(catKey){ renderCategoryPage(catKey, 1); });
   }
 
+  var CAT_CACHE_KEY = "eypanas_cat_v1";
+  // Carga rápida: pinta el catálogo guardado al instante y lo refresca en segundo plano.
   function initCatalog(){
     var statusEl = byId("catalogStatus");
     var sectionsEl = byId("catalogSections");
-    statusEl.style.display = "";
-    statusEl.innerHTML =
-      '<div class="catalog-status__spinner" aria-hidden="true"></div>' +
-      '<p>Cargando el catálogo…</p>';
-    sectionsEl.style.display = "none";
-
-    fetchProducts().then(function(list){
-      PRODUCTS = list;
+    var cached = null;
+    try{ cached = JSON.parse(localStorage.getItem(CAT_CACHE_KEY) || "null"); }catch(e){}
+    var hasCache = !!(cached && Array.isArray(cached.rows) && cached.rows.length && Date.now() - cached.t < 864e5);
+    if(hasCache){
+      PRODUCTS = cached.rows.map(mapRow);
       statusEl.style.display = "none";
       sectionsEl.style.display = "";
       renderAllCategories();
+    } else {
+      statusEl.style.display = "";
+      statusEl.innerHTML = '<div class="catalog-status__spinner" aria-hidden="true"></div><p>Cargando el catálogo…</p>';
+      sectionsEl.style.display = "none";
+    }
+
+    fetchProducts().then(function(rows){
+      var changed = !hasCache || JSON.stringify(cached.rows) !== JSON.stringify(rows);
+      try{ localStorage.setItem(CAT_CACHE_KEY, JSON.stringify({ t:Date.now(), rows:rows })); }catch(e){}
+      if(!changed) return;
+      PRODUCTS = rows.map(mapRow);
+      statusEl.style.display = "none";
+      sectionsEl.style.display = "";
+      renderAllCategories();
+      if(verifyCart()){ renderCart(); showToast("Actualizamos los precios de tu carrito"); }
     }).catch(function(err){
       console.error("Error cargando productos:", err);
+      if(hasCache) return;
       statusEl.innerHTML =
         '<p>No pudimos cargar el catálogo. Verifica tu conexión e intenta de nuevo.</p>' +
         '<button class="catalog-status__retry" type="button" id="retryLoadBtn">Reintentar</button>';
@@ -1530,7 +1591,7 @@
         chip.type = "button";
         chip.setAttribute("data-extra-id", x.id);
         chip.setAttribute("aria-pressed","false");
-        chip.textContent = x.label;
+        chip.textContent = x.label + " +" + money(x.price);
         extrasList.appendChild(chip);
       });
     }
@@ -1582,20 +1643,22 @@
     updatePmTotal();
   });
 
-  function pmUnitPrice(){
+  // Todo se suma en centavos enteros (sin errores de decimales).
+  function pmUnitCents(){
     var p = pmState.product;
-    var total = p.price;
-    p.extras.forEach(function(x){ if(pmState.extras[x.id]) total += x.price; });
-    return total;
+    var t = p.cents;
+    p.extras.forEach(function(x){ if(pmState.extras[x.id]) t += x.cents; });
+    return t;
   }
   function updatePmTotal(){
-    byId("pmTotal").textContent = money(pmUnitPrice() * pmState.qty);
+    byId("pmTotal").textContent = money(pmUnitCents() * pmState.qty / 100);
   }
 
   byId("pmAddBtn").addEventListener("click", function(){
     var p = pmState.product;
     var removedLabels = p.removable.filter(function(r){ return pmState.removed[r.id]; }).map(function(r){ return "Sin " + r.label.toLowerCase(); });
-    var extraLabels = p.extras.filter(function(x){ return pmState.extras[x.id]; }).map(function(x){ return "Con " + x.label.split(" +")[0].toLowerCase(); });
+    var chosen = p.extras.filter(function(x){ return pmState.extras[x.id]; });
+    var extraLabels = chosen.map(function(x){ return "Con " + x.label.toLowerCase() + " (+" + money(x.price) + ")"; });
 
     addToCart({
       cartId: p.id + "|" + Object.keys(pmState.removed).sort().join(",") + "|" + Object.keys(pmState.extras).sort().join(",") + "|" + pmState.note.trim(),
@@ -1603,7 +1666,10 @@
       name: p.name,
       art: p.art,
       image: p.image,
-      unitPrice: pmUnitPrice(),
+      unitCents: pmUnitCents(),
+      baseCents: p.cents,
+      extraIds: chosen.map(function(x){ return x.id; }),
+      extraList: chosen.map(function(x){ return { label:x.label, cents:x.cents }; }),
       qty: pmState.qty,
       optionsText: removedLabels.concat(extraLabels).concat(pmState.note.trim() ? ["Nota: " + pmState.note.trim()] : [])
     });
@@ -1644,11 +1710,29 @@
   }
 
   function cartCount(){ return cart.reduce(function(s,c){ return s + c.qty; }, 0); }
-  function cartTotal(){ return cart.reduce(function(s,c){ return s + c.qty * c.unitPrice; }, 0); }
+  function cartTotalCents(){ return cart.reduce(function(s,c){ return s + c.qty * c.unitCents; }, 0); }
+  function cartTotal(){ return cartTotalCents() / 100; }
+
+  // Verificación independiente: recalcula cada línea desde el catálogo (base + extras elegidos).
+  function verifyCart(){
+    var changed = false;
+    cart.forEach(function(c){
+      var p = PRODUCTS.filter(function(x){ return x.id === c.productId; })[0];
+      if(!p) return;
+      var ids = c.extraIds || [], t = p.cents;
+      p.extras.forEach(function(x){ if(ids.indexOf(x.id) !== -1) t += x.cents; });
+      if(t !== c.unitCents){ c.unitCents = t; changed = true; }
+    });
+    return changed;
+  }
 
   function renderCart(){
     var count = cartCount();
-    byId("cartCount").textContent = count;
+    var cc = byId("cartCount");
+    if(cc.textContent !== String(count)){
+      cc.textContent = count;
+      cc.classList.remove("bump"); void cc.offsetWidth; cc.classList.add("bump");
+    }
 
     var itemsWrap = byId("cartItems");
     var emptyState = byId("cartEmpty");
@@ -1672,7 +1756,7 @@
                 '<span>'+c.qty+'</span>' +
                 '<button type="button" data-qty="1" aria-label="Sumar"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>' +
               '</div>' +
-              '<span class="cart-item__price">'+money(c.unitPrice * c.qty)+'</span>' +
+              '<span class="cart-item__price">'+money(c.unitCents * c.qty / 100)+'</span>' +
             '</div>' +
           '</div>' +
           '<button class="cart-item__remove" type="button" aria-label="Eliminar '+escapeHtml(c.name)+'"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
@@ -1782,6 +1866,7 @@
 
   byId("goCheckoutBtn").addEventListener("click", function(){
     if(cart.length === 0) return;
+    if(verifyCart()){ renderCart(); showToast("Actualizamos los precios de tu carrito"); }
     currentOrderNumber = generateOrderNumber();
     byId("orderNumber").textContent = currentOrderNumber;
     byId("coTotalValue").textContent = money(cartTotal());
@@ -1816,12 +1901,16 @@
     var lines = [];
     lines.push("Pedido Ey Panas — Orden N. " + currentOrderNumber);
     lines.push("");
+    verifyCart();
     cart.forEach(function(c){
-      var line = "- " + c.qty + "x " + c.name + " (" + money(c.unitPrice) + " c/u)";
-      lines.push(line);
-      if(c.optionsText.length){
-        lines.push("   " + c.optionsText.join(", "));
+      lines.push("- " + c.qty + "x " + c.name + " (" + money(c.unitCents / 100) + " c/u)");
+      if(c.extraList && c.extraList.length){
+        lines.push("   Base: " + money(c.baseCents / 100));
+        c.extraList.forEach(function(x){ lines.push("   + Extra " + x.label + ": " + money(x.cents / 100)); });
       }
+      var otros = c.optionsText.filter(function(t){ return t.indexOf("Con ") !== 0; });
+      if(otros.length) lines.push("   " + otros.join(", "));
+      lines.push("   Subtotal: " + money(c.unitCents * c.qty / 100));
     });
     lines.push("");
     lines.push("Total: " + money(cartTotal()));
@@ -1877,7 +1966,30 @@
   var SITE_CONFIG_ERROR = null;
   var DAY_KEYS = ["domingo","lunes","martes","miercoles","jueves","viernes","sabado"];
 
-  function todayKey(){ return DAY_KEYS[new Date().getDay()]; }
+  function normDay(x){ return String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().slice(0, 3); }
+  // Día actual en hora de Venezuela (no depende de la zona horaria del teléfono).
+  function todayKey(){
+    try{
+      var n = normDay(new Intl.DateTimeFormat("es-VE", { weekday:"long", timeZone:"America/Caracas" }).format(new Date()));
+      var k = DAY_KEYS.filter(function(d){ return normDay(d) === n; })[0];
+      if(k) return k;
+    }catch(e){}
+    return DAY_KEYS[new Date().getDay()];
+  }
+  // null = nunca configurado (todos los días); [] = el admin no marcó ninguno (no se muestra).
+  function parseDias(v){
+    if(v == null) return null;
+    if(typeof v === "string"){
+      try{ var j = JSON.parse(v); if(Array.isArray(j)) v = j; }catch(e){}
+      if(typeof v === "string") v = v.replace(/[\[\]{}"']/g, "").split(/[,;|\s]+/).filter(Boolean);
+    }
+    return Array.isArray(v) ? v.map(normDay) : null;
+  }
+  function tickerVisible(cfg){
+    if(!cfg || !(cfg.cinta_activa === true || cfg.cinta_activa === "true")) return false;
+    var d = parseDias(cfg.cinta_dias);
+    return d === null || d.indexOf(normDay(todayKey())) !== -1;
+  }
 
   function loadSitioConfig(){
     return fetch(SUPABASE_URL + "/rest/v1/sitio_config?select=*&id=eq.1", {
@@ -1928,7 +2040,7 @@
       lines.push("  cinta_dias: " + JSON.stringify(SITE_CONFIG.cinta_dias));
       lines.push("  cinta_velocidad: " + SITE_CONFIG.cinta_velocidad);
       lines.push("  → ¿Debería verse la cinta hoy?: " + (
-        SITE_CONFIG.cinta_activa && (!Array.isArray(SITE_CONFIG.cinta_dias) || SITE_CONFIG.cinta_dias.length === 0 || SITE_CONFIG.cinta_dias.indexOf(todayKey()) !== -1) && String(SITE_CONFIG.cinta_texto||"").trim()
+        tickerVisible(SITE_CONFIG) && String(SITE_CONFIG.cinta_texto||"").trim()
           ? "SÍ" : "NO"
       ));
       lines.push("");
@@ -1955,10 +2067,7 @@
     var track = byId("promoTickerTrack");
     if(!wrap || !track) return;
 
-    if(!cfg || cfg.cinta_activa !== true){ wrap.hidden = true; return; }
-
-    var dias = Array.isArray(cfg.cinta_dias) ? cfg.cinta_dias : [];
-    if(dias.length && dias.indexOf(todayKey()) === -1){ wrap.hidden = true; return; }
+    if(!tickerVisible(cfg)){ wrap.hidden = true; return; }
 
     var texto = String(cfg.cinta_texto || "").trim();
     if(!texto){ wrap.hidden = true; return; }
@@ -1966,7 +2075,8 @@
     var icon = '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2 14.5 9 22 12 14.5 15 12 22 9.5 15 2 12 9.5 9 12 2Z" fill="currentColor"/></svg>';
     var item = '<span class="promo-ticker__item">' + icon + escapeHtml(texto) + '</span>';
     var set = '<span class="promo-ticker__set">' + item + item + item + item + '</span>';
-    track.innerHTML = set + set; // duplicado para el loop continuo
+    var k = texto + "|" + cfg.cinta_direccion + "|" + cfg.cinta_velocidad;
+    if(wrap.getAttribute("data-k") !== k){ track.innerHTML = set + set; wrap.setAttribute("data-k", k); } // duplicado para el loop continuo
 
     wrap.classList.toggle("dir-ltr", cfg.cinta_direccion === "izq-der");
     var seconds = Number(cfg.cinta_velocidad);
@@ -2133,7 +2243,40 @@
     maybeShowDebugPanel();
   });
 
-  fetchBcvEurRate();
+  // La cinta se re-evalúa cada minuto (cambio de día) y al volver a la pestaña.
+  setInterval(function(){ renderTicker(SITE_CONFIG); }, 60000);
+  document.addEventListener("visibilitychange", function(){
+    document.documentElement.classList.toggle("is-hidden", document.hidden);
+    if(!document.hidden) loadSitioConfig().then(renderTicker);
+  });
+
+  /* Fondo flotante: la cantidad y el tamaño se ajustan al área de la pantalla. */
+  var bgF = byId("bgFloat"), bgW = 0, bgH = 0, bgT;
+  var BGV = [["-2 -2 68 36","mzHotdog",1.89],["0 -14 44 60","mzFries",.73],["0 -12 42 64","mzDrink",.66]];
+  function buildBg(){
+    if(!bgF) return;
+    bgW = innerWidth; bgH = innerHeight;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
+    var n = calm ? 0 : Math.max(7, Math.min(24, Math.round(bgW * bgH / 70000)));
+    if((navigator.deviceMemory || 8) <= 2) n = Math.min(n, 8);
+    var u = Math.max(36, Math.min(bgW, bgH) / 9), out = "";
+    for(var i = 0; i < n; i++){
+      var t = BGV[i % 3], h = Math.round(u * (.7 + Math.random() * .7));
+      out += '<i class="bgf" style="left:' + (Math.random() * 94).toFixed(1) + '%;top:' + (Math.random() * 94).toFixed(1) +
+        '%;width:' + Math.round(h * t[2]) + 'px;height:' + h + 'px;--d:' + (16 + Math.random() * 18).toFixed(1) +
+        's;--dl:-' + (Math.random() * 20).toFixed(1) + 's;--dx:' + Math.round((Math.random() - .5) * u * 3) +
+        'px;--dy:' + Math.round(-u * (1 + Math.random() * 2)) + 'px;--r0:' + Math.round(Math.random() * 40 - 20) +
+        'deg;--r1:' + Math.round(Math.random() * 60 - 30) + 'deg"><svg viewBox="' + t[0] + '"><use href="#' + t[1] + '"/></svg></i>';
+    }
+    bgF.innerHTML = out;
+  }
+  buildBg();
+  window.addEventListener("resize", function(){
+    clearTimeout(bgT);
+    bgT = setTimeout(function(){ if(Math.abs(innerWidth - bgW) > 40 || Math.abs(innerHeight - bgH) > 160) buildBg(); }, 250);
+  });
+
+  (window.requestIdleCallback ? requestIdleCallback(fetchBcvEurRate) : setTimeout(fetchBcvEurRate, 2500));
   renderCart();
 })();
 </script>
