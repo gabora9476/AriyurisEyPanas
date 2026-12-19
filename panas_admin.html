@@ -1514,13 +1514,16 @@
       var f = found[id], ks = Object.keys(f.precios);
       if(ks.length > 1) conflicts++;
       ks.sort(function(p, q){ return f.precios[q] - f.precios[p]; });
-      addCatExtraRow({ id:id, nombre:f.nombre, icono:f.icono, precio:ks.length ? Number(ks[0]) : "" });
+      addCatExtraRow({ id:id, nombre:f.nombre, icono:f.icono, precio:ks.length ? Number(ks[0]) : 0 });
       added++;
     });
-    showToast(added ? ("Importados " + added + " extra(s). Revisa los precios y guarda." + (conflicts ? " " + conflicts + " tenían precios distintos entre productos." : "")) : "No hay extras nuevos para importar", !added);
+    if(!added){ showToast("No hay extras nuevos para importar", true); return; }
+    // Se guardan en la base de datos de inmediato; después puedes ajustar precios y volver a guardar.
+    saveExtras("Importados y guardados " + added + " extra(s)." + (conflicts ? " " + conflicts + " tenían precios distintos entre productos: revísalos." : " Ajusta los precios si hace falta."));
   });
 
-  byId("saveExtrasBtn").addEventListener("click", function(){
+  byId("saveExtrasBtn").addEventListener("click", function(){ saveExtras(); });
+  function saveExtras(okMsg){
     if(extrasMissing){ showToast("Primero crea la tabla de extras", true); return; }
     var rows = Array.prototype.slice.call(byId("extrasCatRows").children), list = [], names = {}, used = {};
     for(var i = 0; i < rows.length; i++){
@@ -1554,9 +1557,9 @@
       return authedFetch("/rest/v1/extras_catalogo?id=in.(" + del.map(encodeURIComponent).join(",") + ")", { method:"DELETE" })
         .then(function(res){ if(!res.ok) throw new Error("No se pudieron borrar extras (" + res.status + ")"); });
     }).then(function(){ return ensureExtrasLoaded(true); })
-      .then(function(){ btn.classList.remove("is-loading"); renderExtrasTab(); showToast("Extras guardados. Los precios ya aplican a todos los productos."); })
+      .then(function(){ btn.classList.remove("is-loading"); renderExtrasTab(); showToast(okMsg || "Extras guardados. Los precios ya aplican a todos los productos."); })
       .catch(function(err){ btn.classList.remove("is-loading"); showToast(err.message || "No se pudieron guardar los extras", true); });
-  });
+  }
 
   // Selector dentro del editor de producto: solo elegir cuáles aplican (sin precios).
   function renderExtraPicker(selected){
